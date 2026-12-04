@@ -11,9 +11,9 @@ function App() {
  }
 
   return (
-    <>
+    <main className='container'>
     {hasQuizStarted ? <Quiz /> : <StartScreen startQuiz={startQuiz}/>}
-    </>
+    </main>
     
   )
 }
