@@ -1,3 +1,7 @@
+import blobBottomQuiz from "../images/blobs3.png"
+import blobTopQuiz from "../images/blobs4.png"
+import { decode } from "he"
+
 import { useState, useEffect } from 'react'
 
 export default function Quiz() {
@@ -15,14 +19,16 @@ export default function Quiz() {
     const questionElements = questions.map(question => {
     const combinedAnswers = [...question.incorrect_answers, question.correct_answer]    
     const answerElements = combinedAnswers.map(answer => (
-        <button key={answer} className='answer'>{answer}</button>
+        <button key={answer} className='answer'>{decode(answer)}</button>
     ))
     
       return (
-        <section>
-            <p className='question'>{question.question}</p>
+        
+        <section className='question' key={question.question}>
+            <p className='question-text'>{decode(question.question)}</p>
             <div className='answers'>{answerElements}</div>
         </section>
+        
       )  
     })
         
